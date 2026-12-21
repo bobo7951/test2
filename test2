@@ -77,7 +77,7 @@ dns:
 proxy-providers:
   AirportA:
     type: http
-    url: "https://vsacx.908970.xyz/api/v1/client/subscribe?token=416216323c832cb66f6134d3520e9fdb"
+    url: "https://2313.908970.xyz/api/v1/client/subscribe?token=416216323c832cb66f6134d3520e9fdb"
     interval: 86400
     path: ./providers/airport_a.yaml
     header:
