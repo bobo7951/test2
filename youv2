@@ -8,7 +8,7 @@
 #   e. log-level 改为 warning
 # 基于用户提供的原配置修改：
 #   1. proxy-providers.health-check：改测 gstatic/generate_204，显式 timeout/expected-status，lazy: false
-#   2. 所有 url-test 组：改测 gstatic/generate_204，lazy: false，timeout: 5000，max-failed-times: 3，empty-fallback: REJECT
+#   2. 所有 url-test 组：改测 gstatic/generate_204，lazy: false，timeout: 1000，max-failed-times: 3，empty-fallback: REJECT
 #   3. 地区 filter：补充英文城市名、繁体名、机场三字码、国旗 emoji，避免筛选为空
 #   4. exclude-filter：补充常见信息节点关键词
 #   5. 增加 profile 持久化（记住手动选择的节点 / fake-ip 映射）
@@ -113,7 +113,7 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
-      timeout: 5000
+      timeout: 1000
       lazy: false
       expected-status: 204
 
@@ -130,7 +130,7 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
-      timeout: 5000
+      timeout: 1000
       lazy: false
       expected-status: 204
 
@@ -167,7 +167,7 @@ proxy-groups:
     use: [AirportA, AirportB]
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
     lazy: false
@@ -178,11 +178,11 @@ proxy-groups:
     type: url-test
     use: [AirportA]
     url: https://www.gstatic.com/generate_204
-    interval: 300
-    timeout: 5000
+    interval: 200
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
-    lazy: false
+    lazy: true
     empty-fallback: REJECT
     exclude-filter: '(?i)剩余|剩餘|到期|过期|過期|流量|官网|官網|通知|重置|群|频道|頻道|套餐|订阅|訂閱|客服|网址|網址|发布页|發布頁|防失联|防失聯|expire|traffic'
 
@@ -191,7 +191,7 @@ proxy-groups:
     use: [AirportB]
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
     lazy: false
@@ -204,7 +204,7 @@ proxy-groups:
     use: [AirportA, AirportB]
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
     lazy: false
@@ -216,7 +216,7 @@ proxy-groups:
     use: [AirportA]
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     max-failed-times: 3
     lazy: false
     empty-fallback: REJECT
@@ -227,7 +227,7 @@ proxy-groups:
     use: [AirportB]
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     max-failed-times: 3
     lazy: false
     empty-fallback: REJECT
@@ -240,7 +240,7 @@ proxy-groups:
     filter: '(?i)🇭🇰|香港|港|Hong\s*Kong|HongKong|\bHK\b|\bHK\d|\bHKG\b'
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
     lazy: false
@@ -252,11 +252,11 @@ proxy-groups:
     use: [AirportA, AirportB]
     filter: '(?i)🇹🇼|台湾|臺灣|台灣|台|臺|新北|彰化|台北|臺北|台中|臺中|台南|臺南|高雄|桃园|桃園|新竹|嘉义|嘉義|花莲|花蓮|Taiwan|Taipei|Taichung|Kaohsiung|Taoyuan|Hsinchu|\bTW\b|\bTW\d|\bTPE\b|\bTSA\b|\bKHH\b'
     url: https://www.gstatic.com/generate_204
-    interval: 300
-    timeout: 5000
+    interval: 200
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
-    lazy: false
+    lazy: true
     empty-fallback: REJECT
     exclude-filter: '(?i)剩余|剩餘|到期|过期|過期|流量|官网|官網|通知|重置|群|频道|頻道|套餐|订阅|訂閱|客服|网址|網址|发布页|發布頁|防失联|防失聯|expire|traffic'
 
@@ -266,7 +266,7 @@ proxy-groups:
     filter: '(?i)🇸🇬|新加坡|狮城|獅城|坡|Singapore|\bSG\b|\bSG\d|\bSGP\b|\bSIN\b'
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
     lazy: false
@@ -279,7 +279,7 @@ proxy-groups:
     filter: '(?i)🇯🇵|日本|东京|東京|大阪|埼玉|名古屋|京都|福冈|福岡|北海道|札幌|千叶|千葉|横滨|橫濱|冲绳|沖繩|川日|泉日|沪日|深日|Japan|Tokyo|Osaka|Saitama|Nagoya|Kyoto|Fukuoka|Hokkaido|Sapporo|Chiba|Yokohama|Okinawa|\bJP\b|\bJP\d|\bJPN\b|\bNRT\b|\bHND\b|\bKIX\b|\bTYO\b|\bITM\b|\bCTS\b|\bFUK\b|\bNGO\b'
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 100
     max-failed-times: 3
     lazy: false
@@ -292,7 +292,7 @@ proxy-groups:
     filter: '(?i)🇺🇸|美国|美國|北美|美西|美东|美東|美|United\s*States|\bUSA?\b|\bUS\d|洛杉矶|洛杉磯|旧金山|舊金山|硅谷|矽谷|圣何塞|聖何塞|圣克拉拉|聖克拉拉|西雅图|西雅圖|芝加哥|纽约|紐約|拉斯维加斯|拉斯維加斯|达拉斯|達拉斯|波特兰|波特蘭|俄勒冈|俄勒岡|凤凰城|鳳凰城|费利蒙|費利蒙|休斯顿|休斯頓|华盛顿|華盛頓|亚特兰大|亞特蘭大|丹佛|新泽西|新澤西|奥斯汀|奧斯汀|迈阿密|邁阿密|波士顿|波士頓|阿什本|哥伦布|哥倫布|Los\s*Angeles|San\s*Francisco|San\s*Jose|Santa\s*Clara|Silicon\s*Valley|Seattle|Chicago|New\s*York|Las\s*Vegas|Dallas|Portland|Oregon|Phoenix|Fremont|Houston|Washington|Atlanta|Denver|Austin|Miami|Boston|Ashburn|New\s*Jersey|\bLAX\b|\bSFO\b|\bSJC\b|\bSEA\b|\bORD\b|\bJFK\b|\bDFW\b|\bIAD\b|\bEWR\b|\bATL\b'
     url: https://www.gstatic.com/generate_204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     tolerance: 200
     max-failed-times: 3
     lazy: false
